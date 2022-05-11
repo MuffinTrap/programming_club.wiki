@@ -35,3 +35,21 @@ function TIC()
 	exit()
 end
 ```
+
+### Exercise
+Write your own program that translates days to seconds and seconds to days. Use variables to store the multipliers and dividers and present the calculation using variables. Don't account for leap yeas :)
+
+``` lua
+function TIC()
+	local input_days=1
+	local input_seconds=5000
+	local out_seconds = 0
+	local out_days = 0
+
+	-- Your code here
+
+	trace("Days to seconds: " .. input_days .. " days is " .. out_seconds .. " seconds")
+	trace("Seconds to days: " .. input_seconds .. " seconds is " .. out_days .. " days")
+	exit()
+end
+```
