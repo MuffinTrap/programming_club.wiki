@@ -53,3 +53,25 @@ function TIC()
 	exit()
 end
 ```
+
+## Calling functions
+TIC-80 comes with a selection of functions that can be used to draw things, read input, measure time etc. Functions require zero or more parameters to specify what the function should do. Some parameters are optional, meaning that if they are not provided, a default is used. Documentation of the functions is found in the TIC-80 website. The documentation gives the function name and the list of parameters. Optional parameters and their default values are surrounded with brackets.
+For example the documentation for screen clearing function `cls [color=0]` means that the cls() function takes one optional parameter. If the parameter is not given, it gets the default value 0.
+
+The `function TIC()` is special because it is called every frame or every 16 milliseconds or 60 times per second. To draw things on the screen, call the cls() function at the start of the TIC() to clear the screen of the previous frame.
+
+This code first clears the screen to dark blue and then draws different shapes over it. To see what color is what, press **F2** to change to sprite editor and mouse over the colors in the palette. [The screen size of TIC-80](https://github.com/nesbox/TIC-80/wiki/display) is 240 by 136 pixels.
+
+The example code calls different drawing functions. Change the numbers around and read the [documentation](https://github.com/nesbox/TIC-80/wiki/API#drawing) for each one to become familiar with them.
+``` lua
+function TIC()
+	cls(9)
+	rect(70,30,60,40,4)
+	elli(180,30,16,40,2)
+	circ(100,100,10,6)
+	tri(4,130, 80,80, 20,40, 11)
+end
+```
+### Exercise
+Using the drawing functions, draw your favourite flag. See the [gallery at Wikipedia](https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags) for inspiration
+
