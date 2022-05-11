@@ -75,3 +75,122 @@ end
 ### Exercise
 Using the drawing functions, draw your favourite flag. See the [gallery at Wikipedia](https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags) for inspiration
 
+## Creating custom functions
+One of the main purpose of functions is to enable reusing code and building abstractions. The functions we used in drawing the basic shapes are also reusing code. All of them put pixels on the screen, but do it in a different way. It would be difficult and error prone to put individual pixels on the screen with the [pix()(https://github.com/nesbox/TIC-80/wiki/pix) function every time we wanted to draw a circle.
+Having the circ() function enables us to draw circles in any place, in any color and size. In turn, we can use the drawing functions provided by  TIC-80 to compose our own functions for drawing more complex shapes as easily.
+
+The following code creates two custom functions which draw the symbols Diamond and Heart that are used in playing cards. The functions work similarly to the functions provided by TIC-80 in that they also take x, y, size and color as parameters. Note that the functions are placed outside the function TIC(). This way they are on the same level or in the same scope and we can be sure that we can call them inside the TIC() function.
+
+``` lua
+function diamond(x,y,size,color)
+	local left=x
+	local center=x+size/2
+	local right=x+size
+
+	local top=y
+	local middle=y+size/2
+	local bottom=y+size
+
+	tri(left,middle, center,top, right,middle, color)
+	tri(left,middle, center,bottom, right,middle, color)
+end
+
+function heart(x,y,size,color)
+	local left=x
+	local center=x+size/2
+	local right=x+size
+	
+	local top=y
+	local bottom=y+size
+	local radius=size/4
+	--left circle center x and y
+	local lccx=left+radius
+	local lccy=top+radius
+	-- same for right
+	local rccx=right-radius
+	local rccy=top+radius
+
+	circ(lccx,lccy,radius,color)
+	circ(rccx,rccy,radius,color)
+	tri(left,lccy, right,rccy, center,bottom, color)
+end
+
+function TIC()
+	cls(12)
+	diamond(40,40,10,2)
+	diamond(80,40,12,6)
+	diamond(120,40,22,8)
+ 
+	heart(40,100,10,2)
+	heart(80,100,12,6)
+	heart(120,100,22,8)
+end
+```
+
+### Exercise
+Create the functions for drawing the Club and Spade. If you want to make them really fancy, use the background color to carve out from other shapes. You can also try to create the symbols for Bamboos and Circles from Mahjong.
+
+## Conditions and IF
+The keyword **if** allows to choose what code to execute based on a condition. A condition is expressed as a truth value, also called a Boolean. A boolean value is either **true** or ***false**. Boolean values are created by comparison operators. If the value is false, the code between if and end is not executed.
+
+The example declares 4 variables and demonstrates the if and comparison operators. The last parameter to trace() is the color of the output.
+``` lua
+function TIC()
+	local a=3
+	local b=5
+	local c=3
+	local d=4
+	trace("a: "..a, 6)
+	trace("b: "..b, 6)
+	trace("c: "..c, 6)
+	trace("d: "..d, 6)
+	
+	-- boolean variables
+	local a_to_b=a<b
+	trace("a < b: ", 13)
+	trace(a_to_b, 13)
+	
+	local b_to_a=b<a
+	trace("b < a: ", 13)
+	trace(b_to_a, 13)
+	
+	if a<b then
+		trace("a is less than b", 5)
+	end
+	if a>b then
+		trace("a is greater than b", 5)
+	end
+	if b>a then
+		trace("b is greater than a", 5)
+	end
+	if a~=b then
+		trace("a is not equal to b", 3)
+	end
+	if a==c then
+		trace("a is equal to c", 3)
+	end
+	if a>=c then
+		trace("a is equal or greater than c", 10)
+	end
+	if a<=d then
+		trace("a is equal or less than d", 10)
+	end
+	
+	exit()
+end
+```
+## Exercise
+Write a program that tells whether a given temperature is warm or cold. You can decide the limits yourself. For example with temperature value of -16 the program could print "Temperature of -16 feels Cold". 
+``` lua
+cold="Cold"
+neutral="Neutral"
+warm="Warm"
+
+function TIC()
+	local temp=20
+	local result=""
+	-- your code here assigns one of the temperature text variables to result based on comparisons
+	trace("Temperature of: " .. temp .. " feels: " .. result)
+	exit()
+end
+```
