@@ -328,3 +328,8 @@ function card(x,y,number,symbol)
 	print(number,center,bottom,color)
 end
 ```
+### Exercises
+* Call the card() function in TIC() to draw cards on the screen. 
+* Draw your favourite poker hand. 
+* What happens when card number 10 is drawn? How to center the number?
+* Change the function so that numbers 11 to 13 are J, Q and K.
