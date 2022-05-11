@@ -179,7 +179,7 @@ function TIC()
 	exit()
 end
 ```
-## Exercise
+### Exercise
 Write a program that tells whether a given temperature is warm or cold. You can decide the limits yourself. For example with temperature value of -16 the program could print "Temperature of -16 feels Cold". 
 ``` lua
 cold="Cold"
@@ -192,5 +192,139 @@ function TIC()
 	-- your code here assigns one of the temperature text variables to result based on comparisons
 	trace("Temperature of: " .. temp .. " feels: " .. result)
 	exit()
+end
+```
+
+## Boolean logic and operators
+If condition is dependent on multiple comparisons, the comparisons can be combined together using boolean operators. There operators take 1 or 2 boolean values and return one. The operators are `and, or, not.` The rules are:
+
+|**Logical operations**| | | |
+| --- | --- | --- | --- |
+| _a_ | _operator_ | _b_ | _result_ |
+| true | and | true | true |
+| true | and | false | false |
+| false | and | false | false |
+| true | or | true | true |
+| true | or | false | true |
+| false | or | false | false |
+| - | not | false | true |
+| - | not | true | false |
+
+Use the logical operators between if and else to combine multiple comparisons. You can chain together more than 2 comparisons and use parenthesis too.
+``` lua
+function TIC()
+	local cold=-10
+	local nice=0
+	local warm=10
+	local temperature=8
+	if temperature > cold and temperature < nice then
+		trace("Not cold enough")
+	end
+	if temperature < warm and temperature > nice then
+		trace("Not warm enough")
+	end
+	if temperature < cold or temperature > warm then
+		trace("Temperature outside limits")
+	end
+	if temperature==nice or temperature==cold or temperature==warm then
+		trace("Exact temperature")
+	end
+	exit()
+end
+```
+In games, the boolean operators are often used to calculate state of the game objects. There is a hierarchy of logic usually in the form of:
+1. Collision tests and comparing numbers to other numbers and limits
+2. Setting truth values based on those comparisons
+3. Combining truth values using boolean operators
+4. Setting or changing the values of variables based on the result of combining truth values
+5. Repeat.
+
+An example of this could be a situation where the code calculates if the player character is getting wet. In the game the character can be:
+* Inside or outside
+* Weather can be sunny or rainy
+* The character can have an umbrella.
+From these variables we can find out if character is getting wet or not. **If** they are outside check if it is rainy. **If** it is rainy, check if they have the umbrella. **If** they **don't** have the umbrella, they are getting wet. Otherwise, or **else** they are not getting wet.
+You can use the keyword **else** to denote what happens if the opposite of the given condition is true.
+
+``` lua
+function TIC()
+	local getting_wet=false
+
+	local outside=true
+	local rainy=true
+	local umbrella=false
+
+	if outside then
+		if rainy then
+			if not umbrella then
+				getting_wet=true
+			else
+				getting_wet=false
+			end
+		end
+	end
+	
+	if getting_wet then
+		trace("Player is getting wet")
+	else
+		trace("Player is safe and dry")
+	end
+	exit()
+end
+```
+Writing tests like this takes a lot of space and it is easy to make a mistake. This is where boolean operators are useful. The previous check can be compressed down to:
+``` lua
+local getting_wet = outside and rainy and not umbrella
+```
+This way it is easy to see in what condition the player is getting wet. If any of the three conditions is not true, then player is dry. Note that the **not** operator is applied before the **and** operators.
+
+### Exercise
+Add one more variable describing what the player is doing inside. They can be on the sofa or in the shower. Now it is possible to be getting wet in the inside as well. Add that variable to the example check and try to compress everything down to one or two lines of boolean logic. Decide for yourself if having an umbrella in the shower is allowed ☔
+
+How could you use boolean logic to notice impossible situations? What should happen in those cases?
+
+## Branching
+**If** is very useful combined with functions. Continuing from earlier card example, you can use if inside a custom function to draw different playing cards with just one one function card(), that takes position, card number and symbol as parameters. Since playing cards differ only on what symbol they have, it is handy to have one function to draw any kind of card.
+
+To draw text and numbers on the screen, use the [print() function](https://github.com/nesbox/TIC-80/wiki/print), which is similar to trace(), but also needs to know the position of the text.
+
+The example code creates a card function that draws a white background with a black border, and then the symbol and number in the middle. The heart and diamond are drawn in red, club and spade in black.
+Note the new keyword **elseif** that combines else and if. It is useful in situations like this where only one of the symbols should be drawn.
+``` lua
+-- constants for symbols
+HEART=0
+DIAMOND=1
+CLUB=2
+SPADE=3
+
+function card(x,y,number,symbol)
+	local width=20
+	local height=32
+	-- White card with black border
+	rect(x,y,width,height,12)
+	rectb(x,y,width,height,0)
+
+	-- Symbol and number vertically in the middle. Calculate the upper left position for them
+	local size=8
+	local center=x+width/2-size/2
+	local top=y+size
+	-- Color is black unless symbol is heart or diamond
+	local color=0
+	if symbol==HEART or symbol==DIAMOND then
+		color=2
+	end
+	if symbol==HEART then
+		heart(center,top,size,color)
+	elseif symbol==DIAMOND then
+		diamond(center,top,size,color)
+	elseif symbol==CLUB then
+		club(center,top,size,color)
+	elseif symbol==SPADE then
+		spade(center,top,size,color)
+	end
+
+	-- Number goes under symbol. 
+	local bottom=y+height-size
+	print(number,center,bottom,color)
 end
 ```
