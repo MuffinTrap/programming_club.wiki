@@ -131,7 +131,7 @@ end
 Create the functions for drawing the Club and Spade. If you want to make them really fancy, use the background color to carve out from other shapes. You can also try to create the symbols for Bamboos and Circles from Mahjong.
 
 ## Conditions and IF
-The keyword **if** allows to choose what code to execute based on a condition. A condition is expressed as a truth value, also called a Boolean. A boolean value is either **true** or ***false**. Boolean values are created by comparison operators. If the value is false, the code between if and end is not executed.
+The keyword **if** allows to choose what code to execute based on a condition. A condition is expressed as a truth value, also called a Boolean. A boolean value is either **true** or **false**. Boolean values are created by comparison operators. If the value is false, the code between if and end is not executed.
 
 The example declares 4 variables and demonstrates the if and comparison operators. The last parameter to trace() is the color of the output.
 ``` lua
