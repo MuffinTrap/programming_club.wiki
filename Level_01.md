@@ -398,7 +398,124 @@ RIGHT=3
 end
 ```
 
-## Exercises
+### Exercises
 * Use **if** checks to prevent player from choosing numbers other than 1 to 13
 * Listen for the left and right buttons to change the symbols. **NOTE! Attempting to draw sprite index -1 will crash the TIC-80**
 * Similarly prevent selecting symbols that are not available. Alternatively you can make both number and symbol selection loop around so that pressing up on number 13 goes back to 1 and vice versa. 
+
+## Simple mouse input
+TIC-80 also emulates a mouse. The [mouse()](https://github.com/nesbox/TIC-80/wiki/mouse) function is different from functions we have used before, since it returns multiple variables. In the example code a simple cross cursor is drawn on the mouse position and the color changes when the left mouse button is down.
+``` lua
+function TIC()
+	local x,y,left,middle,right,scrollx,scrolly=mouse()
+
+	cls()
+	local color=12
+	if left then
+		color=2
+	end
+	line(x-4,y,x+4,y,color)
+	line(x,y-4,x,y+4,color)
+end
+```
+
+### Exercises
+* Draw a nicer mouse cursor by using the drawing functions or by using a sprite. Make the cursor change when user is holding down the left mouse button.
+* Stop the mouse cursor from leaving the screen area.
+
+## Simple collision detection
+A simple collision test is to test if a point is inside a rectangle. The example code shows a program that gets the mouse position and sets variables for a rectangle. If the mouse position is inside the rectangle, the rectangle color changes before the rectangle is drawn.
+``` lua
+function TIC()
+	cls()
+	--Rectangle
+	local rx=10
+	local ry=20
+	local rw=60
+	local rh=40
+	local rc=3
+	--Mouse variables
+	local x,y,left,middle,right,scrollx,scrolly=mouse()
+
+ 	--Check if cursor is inside rectangle
+ 	local inside=false
+ 	if x>rx and x<rx+rw and
+ 	y>ry and y<ry+rh then
+		inside=true
+	end
+	
+	if inside then
+		rc=5
+	end
+	
+	rectb(rx,ry,rw,rh,rc)
+	
+	line(x-4,y,x+4,y,12)
+	line(x,y-4,x,y+4,12)
+end
+```
+
+### Exercises
+* Check what happens when the cursor is just on the border of the rectangle. Does it work correctly? How to fix it?
+* Make a check to see if the cursor is outside the rectangle.
+* Make a check to see if the cursor is exactly on the border of the rectangle.
+
+## Simple button states
+Thus far, the programs have had very little state. Meaning that there are only one or two states the program can be in. In the previous example the rectangle was different depending on the state of the mouse and also the card was drawn differently depending on the variables.
+
+In this example we look at different kinds of buttons and the state information needed to implement them. The example code demonstrates:
+* A buzzer button. This kind of button is either pressed down or released. When pressed down, it makes a sound. Like a door buzzer.
+* A toggle button. Every time a toggle is clicked it changes state. A computer's power button is a toggle button. It turns the computer on and off.
+* A switch button. This kind of button has two positions, on and off. A light switch is a switch button. When the button is in ON position, setting it to ON again does nothing.
+
+Study how each of the buttons work. Notice how the computer goes on and off only after you release the button.
+``` lua
+buzzer_down=false
+toggle_down=false
+toggle_state=false
+switch_state=false
+
+UP=0
+DOWN=1
+LEFT=2
+RIGHT=3
+
+function onoff(state)
+	if state then 
+		return "ON"
+	else
+		return "OFF"
+	end
+end
+
+function TIC()
+	buzzer_down=btn(UP)
+	
+	if btn(DOWN) then
+		toggle_down=true
+	elseif toggle_down then
+		toggle_down=false
+		toggle_state=not toggle_state
+	end
+	
+	if btn(LEFT) and switch_state==true then
+		switch_state=false
+	end
+	if btn(RIGHT) and switch_state==false then
+		switch_state=true
+	end
+
+
+	cls(13)
+	if buzzer_down then
+		print("BZZZZ!",10,10)
+	end
+	print("Computer is "..onoff(toggle_state),10,20)
+	print("Light is " .. onoff(switch_state),10,30)
+end
+```
+### Exercises
+* There is no ready made function to know when user has clicked a mouse button. Add a new toggle button that reacts to left button on the mouse.
+* Implement a three-way switch similar to automatic transmission selector in cars. It has 3 positions: **Reverse**, **Park** and **Drive**
+* Implement a toggle that can only be operated while a secondary button is held down. Think of a real world example.
+* Are there other kinds of buttons in the real world? How would you implement them?
