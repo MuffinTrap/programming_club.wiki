@@ -14,7 +14,7 @@ When doing a game, you can break the process down phases:
 5. Make sure player understands what to do.
 6. Add _juice_ and decorations to make the game look and feel better.
 
-1. List of features.
+## List of features.
 * Sakari can feel cold or warm. Initially Sakari feels cold.
 * Player can use the mouse.
 * Cursor is drawn on the mouse position.
