@@ -3,7 +3,7 @@ A tutorial for learning the very beginner basics of game programming. The langua
 
 Lean all programming things, such as variables, functions, parameters, control structures and data types. Lessons and examples are arranged in a logical order that will give you more knowledge and tools as you progress. Several simple games are also part of the tutorial.
 
-The tutorial is broken down to levels:
+The tutorial is broken down to levels. Each level contains multiple topics. Along with these topics there are game projects in which you get to utilize everything you have learned so far.
 ### Level 1
 This level covers the fundamental concepts needed to write a small interactive program and teaches how to make custom functions and different uses of variables.
 
@@ -51,5 +51,6 @@ The lessons are collected in the Wiki. Each lesson consists of an explanation, s
 
 ## Lessons
 1. [Level 1](Level_01)
+2. [Game: Sakarin villapaitapeli](Game_villapaita)
 
 
