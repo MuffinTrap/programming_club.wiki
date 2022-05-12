@@ -333,3 +333,27 @@ end
 * Draw your favourite poker hand. 
 * What happens when card number 10 is drawn? How to center the number?
 * Change the function so that number 1 is shown as **A** and numbers 11 to 13 are **J**, **Q** and **K**.
+
+## Sprites
+Instead of drawing complex images with a combination of drawing functions, you can use sprites. Press **F2** to open the sprite editor. The default cartridge has two robot sprites. A sprite is a 8x8 pixels square, but multiple sprites can be drawn together as composite sprites. To draw sprites use the [spr()](https://github.com/nesbox/TIC-80/wiki/spr) function.
+
+Note that when drawing sprites, all the pixels in the 8x8 rectangle are drawn. When drawing the symbols either draw the sprites on a white background or you can select one color of the 16 color palette to be treated as transparent when drawing a sprite.
+
+
+This code draws the default robot sprite, first just one part and then the whole robot as a composite sprite. The size of the composite sprite are the last two parameters to the spr() function.
+``` lua
+function TIC()
+	cls(13)
+	-- Single sprite
+	spr(1,40,40)
+	-- 2x2 Composite sprite
+	local w=2
+	local h=2
+	spr(1,40,60,-1,1,0,0,w,h)
+end
+```
+
+### Exercises
+* Draw the card symbols in the sprite editor and change the symbol constants to match the indices. Change your card() function so that instead of having an if-elseif-end chain with the shape functions, just call the spr() with the given sprite index.
+* Create a function to draw composite sprites more easily. The function signature should be `function cmp_spr(sprite_index, x, y, width, height)`
+
