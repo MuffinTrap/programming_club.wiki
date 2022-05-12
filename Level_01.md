@@ -465,7 +465,7 @@ Thus far, the programs have had very little state. Meaning that there are only o
 
 In this example we look at different kinds of buttons and the state information needed to implement them. The example code demonstrates:
 * A buzzer button. This kind of button is either pressed down or released. When pressed down, it makes a sound. Like a door buzzer.
-* A toggle button. Every time a toggle is clicked it changes state. A computer's power button is a toggle button. It turns the computer on and off.
+* A toggle button. Every time a toggle is clicked it changes state. A computer's power button is a toggle button. It turns the computer on and off. Also a ball point pen works like a toggle.
 * A switch button. This kind of button has two positions, on and off. A light switch is a switch button. When the button is in ON position, setting it to ON again does nothing.
 
 Study how each of the buttons work. Notice how the computer goes on and off only after you release the button.
