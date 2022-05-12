@@ -357,3 +357,48 @@ end
 * Draw the card symbols in the sprite editor and change the symbol constants to match the indices. Change your card() function so that instead of having an if-elseif-end chain with the shape functions, just call the spr() with the given sprite index.
 * Create a function to draw composite sprites more easily. The function signature should be `function cmp_spr(sprite_index, x, y, width, height)`
 
+## Simple button input
+This far the programs have not been interactive: they do the same thing every time. Now we are adding input listening so that player can press some buttons. The TIC-80 emulates 8 button game pads with directional buttons and A, B, X, Y. In this example we are using the directional buttons of player one to change the number and symbol on the card.
+
+The basic idea is that reading the input changes variables and those variables are then used in drawing the screen. Here the variables are the card number and symbol. In the example code, pressing up and down changes the number on the card.
+
+Here also it is useful to employ '''elseif''' instead of having multiple if sections for each buttons. This is because we want to allow player to only press one button at a time. Pressing up and down simultaneously would be meaningless in this situation.
+
+The function [btnp()](https://github.com/nesbox/TIC-80/wiki/btnp) returns true when the button given as a parameter is released. The btn() version returns true if the button is down at the moment and is useful in movement.
+
+To keep track of the input, you need to call this function every frame. You can place the function call directly between **if** and **then**, it is equivalent to having
+``` lua
+local up_pressed = btnp(UP)
+if up_pressed then
+	number=number+1
+end
+```
+
+Add the code below to your program that has the card() function.
+``` lua
+-- Global variables changed by input
+number=1
+symbol=HEART
+
+-- Constants for buttons
+UP=0
+DOWN=1
+LEFT=2
+RIGHT=3
+
+-- inside function TIC()
+	if btnp(UP) then
+		number=number+1
+	elseif btnp(DOWN) then
+		number=number-1
+	end
+	
+	cls(7)
+	card(10,10,number,symbol)
+end
+```
+
+## Exercises
+* Use **if** checks to prevent player from choosing numbers other than 1 to 13
+* Listen for the left and right buttons to change the symbols. **NOTE! Attempting to draw sprite index -1 will crash the TIC-80**
+* Similarly prevent selecting symbols that are not available. Alternatively you can make both number and symbol selection loop around so that pressing up on number 13 goes back to 1 and vice versa. 
