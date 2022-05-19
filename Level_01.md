@@ -519,3 +519,96 @@ end
 * Implement a three-way switch similar to automatic transmission selector in cars. It has 3 positions: **Reverse**, **Park** and **Drive**
 * Implement a toggle that can only be operated while a secondary button is held down. Think of a real world example.
 * Are there other kinds of buttons in the real world? How would you implement them?
+
+## Mouse input functions
+The mouse works quite differently from buttons. It is a good idea to create custom functions that work similarly so that it is easy to use the mouse to control the game.
+
+The functions would be:
+``` lua
+function mbtn(button)
+function mbtnp(button)
+```
+Where the button is either left, middle or right. And they would work similarly to the [btn() and btpn()](https://github.com/nesbox/TIC-80/wiki/btn) functions that TIC-80 provides. To facilitate this, we need to read the mouse input at the start of each frame and keep track of the state of all the buttons.
+
+The example code shows a short program that uses these functions and other state of the mouse to register mouse buttons and draw a selection area. All the code is not given, but left as an exercise.
+``` lua
+-- Names for mouse buttons
+MOUSE_LEFT=0
+MOUSE_MIDDLE=1
+MOUSE_RIGHT=2
+
+-- Mouse state
+-- Store what buttons are down
+mouse_left_down=false
+mouse_middle_down=false
+mouse_right_down=false
+-- Store if button was clicked
+mouse_left_clicked=false
+mouse_right_clicked=false
+
+--[[ 
+	Read the mouse state
+	and check if any of the buttons
+	was clicked and store it
+	Then update state
+]]--
+function update_mouse()
+	mouse_x,mouse_y,mouse_left,mouse_middle,mouse_right,mouse_scroll_x,mouse_scroll_y=mouse()
+	--[[ 
+	 If mouse button is no longer down,
+	 but it WAS down last time, then it
+	must have been released:
+	record a click
+	]]-- 
+	if mouse_left==false -- no longer down
+	and mouse_left_down then -- was down
+		mouse_left_clicked=true
+	else
+		mouse_left_clicked=false
+	end
+	-- and so on for middle and right buttons
+	-- Store current state
+	mouse_left_down=mouse_left
+end
+
+-- Return true if given button is down
+function mbtn(button)
+	if button==MOUSE_LEFT then
+		return mouse_left_donw	
+	end
+	-- add code for middle and right
+end
+
+-- Return true if given button was
+-- clicked
+function mbtnp(button)
+	if button==MOUSE_LEFT then
+		return mouse_left_clicked
+	end
+		-- add checks for middle and right
+end
+
+mouse_clicks=0
+kb_clicks=0
+
+function TIC()
+	--[[
+	Call read_mouse at the start of
+	frame so that the other functions
+	work correctly
+	--]]
+	update_mouse()
+	cls()	
+	if btnp(0) then
+		kb_clicks=kb_clicks+1
+	end
+	print("UP button clicked "..kb_clicks.." times!",10,10,5)
+	
+	if mbtnp(MOUSE_LEFT) then
+		mouse_clicks=mouse_clicks+1
+	end
+	print("Mouse left clicked "..mouse_clicks.." times!",10,20,4)
+end
+```
+### Exercise
+Develop the code further so that you can also use the middle and right buttons of the mouse.
