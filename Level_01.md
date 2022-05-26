@@ -1,5 +1,6 @@
 # Level 1
 
+
 ## Variables
 Syntax of variable declaration is `variable_name = value` or `variable_name = other_variable`
 Value can be a number, boolean, string of characters or Object.
@@ -54,11 +55,39 @@ function TIC()
 end
 ```
 
+## function TIC()
+The previous examples have had function TIC() in them, but what is it? This is a special function that your code must always have. It is what the TIC-80 calls or executes each frame. That means that whatever code is inside the TIC() function happens 60 times every second. Usually the first thing to do in TIC() is to call cls() to clear the screen before drawing anything else. The code inside the function TIC() is any line that is between lines `function TIC()` and `end`.
+
+On the contrary, whatever code is outside function TIC() happens only once, before the function TIC() is called for the first time.
+
+If in the future exercises you find that either nothing happens or too much happens, it is usually because of mistake made regarding this function. Here is a short troubleshooting list for that kind of situation:
+* Did you call cls() before drawing anything?
+* Did you place the function call outside or inside function TIC()?
+* Did you assign to a variable outside or inside function TIC()?
+* Did the things you draw move, and if they move, did they instantly fly outside the screen area?
+
+The example code below demonstrates what it means when things happen 60 times per second. It prints the amount of frames and moves a rectangle one pixel every frame. The other rectangle changes colour every frame.
+```lua
+frame=0
+function TIC()
+	cls(13)
+	local x=frame%240
+	local c=frame%16
+	print(frame, 1,1,4)
+	rect(x,20,10,10,5)
+	rect(0,30,10,10,c)
+	frame=frame+1
+end
+```
+
+### Exercises
+* What happens if the line `frame=0` is inside function TIC()?
+* What happens if you move the print() line or either of rect() lines outside function TIC()?
+* What happens if you remove the line `cls(13)`?
+
 ## Calling functions
 TIC-80 comes with a selection of functions that can be used to draw things, read input, measure time etc. Functions require zero or more parameters to specify what the function should do. Some parameters are optional, meaning that if they are not provided, a default is used. Documentation of the functions is found in the TIC-80 website. The documentation gives the function name and the list of parameters. Optional parameters and their default values are surrounded with brackets.
 For example the documentation for screen clearing function `cls [color=0]` means that the cls() function takes one optional parameter. If the parameter is not given, it gets the default value 0.
-
-The `function TIC()` is special because it is called every frame or every 16 milliseconds or 60 times per second. To draw things on the screen, call the cls() function at the start of the TIC() to clear the screen of the previous frame.
 
 This code first clears the screen to dark blue and then draws different shapes over it. To see what color is what, press **F2** to change to sprite editor and mouse over the colors in the palette. [The screen size of TIC-80](https://github.com/nesbox/TIC-80/wiki/display) is 240 by 136 pixels.
 
