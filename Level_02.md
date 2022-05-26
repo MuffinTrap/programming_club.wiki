@@ -215,4 +215,58 @@ function get_value(card_number)
 end
 ```
 ### Exercise
+* Create a new function `get_card_number(suit,value)` that takes suit and value as parameters and returns the card number.
 * Create a new function `draw_card_number(x,y,card_number)` to draw the card indicated by the card number. This function should call your earlier function `draw_card(x,y,suit,value)` after you have calculated the suit and value
+
+## Hands of Cards
+With the help of for loop, we can draw a sequence of cards to create a hand of 5 (or more) cards. But if, as often happens, the cards are not in sequence, the for loop is not much use. To draw a hand of A♥️, K♠️, 10♦️, 7♣️, J♣️ you would need to have a separate variable for them all:
+```lua
+card_1=get_card_number(HEART,1)
+card_2=get_card_number(SPADE,13)
+-- etc...
+draw_card_number(x+CARD_WIDTH*0,y,card_1)
+draw_card_number(x+CARD_WIDTH*1,y,card_2)
+-- and so on...
+```
+Now imagine having a 4 player card game, with a hand size of 7 or more! Or having to write `function draw_hand(x,y,card_1,card_2,card_3,card_4,card_5,card_6)`.
+
+We clearly need a way to represent a collection of arbitrary card numbers, that is also easy to traverse with the for loop. The way to do this is called an **Array**.
+
+Virtually every programming language has a way to declare Arrays or something similar to them. In Lua the way to declare an array of 5 values is to write:
+```lua
+hand={25,6,3,12,15}
+```
+This assigns a table containing five numbers to a variable named **hand**. Notice how the values of the table are surrounded by curly brackets. To access the values in the table we need to give an index into the table. In Lua the first index is 1. (In many other languages, the first index is 0).
+
+| **Table of card numbers**| |
+| --- | --- |
+| *Index* | *Value* |
+| 1 | 25 |
+| 2 | 6 |
+| 3 | 3 |
+| 4 | 12 |
+| 5 | 15 |
+
+The way to index into a table and to get the corresponding value is `table_name[index]`. Here notice the square brackets. To get the card numbers of this hand we use indices starting from 1:
+```lua
+card_1=hand[1]
+card_2=hand[2]
+-- and so on.
+```
+
+One more important feature of tables is that you can get the size of the table, which is the amount of values in it, by using the **#** operator. Here the variable card_amount will have the value 5.
+```lua
+card_amount=#hand
+```
+
+Now that we know how to create tables, index into them and know their size, it becomes feasible to store and display hands of cards using them and for loops:
+```lua
+hand={25,6,3,12,15}
+for card=1,#hand do
+	draw_card_number(x+CARD_WIDTH*(card-1),y,hand[card])
+end
+```
+
+### Exercise
+* Write function `draw_hand_table(x,y,hand)` where the hand parameter is a table containing card numbers
+
