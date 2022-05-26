@@ -52,5 +52,6 @@ The lessons are collected in the Wiki. Each lesson consists of an explanation, s
 ## Lessons
 1. [Level 1](Level_01)
 2. [Game: Sakarin villapaitapeli](Game_villapaita)
+3. [Level 2](Level_02)
 
 
