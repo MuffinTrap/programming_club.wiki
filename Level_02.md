@@ -165,3 +165,6 @@ function TIC()
 	end
 end
 ```
+### Exercises
+* Create a `function draw_hand(x,y)` that draws a hand of cards to given (x,y) coordinates
+* Using the index twice in the for loop, make the number on the card to increase to create a straight flush. Give the starting number as parameter to the draw_hand(...) function.
