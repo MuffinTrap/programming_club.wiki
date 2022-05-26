@@ -268,5 +268,86 @@ end
 ```
 
 ### Exercise
+* Test what happens if you index *outside the array*, by giving a number other than 1-5.
 * Write function `draw_hand_table(x,y,hand)` where the hand parameter is a table containing card numbers
+
+## Tables as Arrays
+As seen in the previous example, Lua has tables that are declared with curly brackets and values. Declared in this way, the table acts as an indexed array. Tables can do many other things too, and future examples will show how. For now though, we are only concerned with using them as arrays.
+
+In the previous example we declared an array of 5 values and did not change it. However the size of an array can change and the contents can be modified.
+
+To declare an empty array just write the curly brackets without any values in between:
+`array={}`
+
+You can think of this as an array that has no values or as an array of very large size, where every value is the special value *nil*. To add values to the array, we use the indexing operator again. To set the value at index to 20, we write:
+```lua
+array[1]=20
+```
+If there already is something at index 1, it is overwritten. You can insert values into any index, in any order. Any indices that are not inserted into, remain at the value **nil**.
+```lua
+array[1]=20
+array[3]=53
+```
+The # operator gives the array size by starting from index 1 and checking how many indices after that are not nil. So here #array would return 1, even when there is value also at index 3.
+
+Other special thing about arrays is that if you give an array as a parameter to function, and then change the array inside the function, the change persists after the function ends. What this means is that unlike numbers, which are copied when given as parameters, the array is not copied but the parameter is a reference to the array. In a way, what the function receives is the address of the array and not the array itself.
+
+For example there could be function that clears an array by setting every value to 0.
+```lua
+function set_to_zero(array)
+	for i=1,#array do
+		array[i]=0
+	end
+end
+values={40,30,55}
+for i=1,#values do
+	trace(values[i])
+end
+set_to_zero(values)
+for i=1,#values do
+	trace(values[i])
+end
+function TIC()
+	exit()
+end
+```
+
+If you want to remove a value from array, for example when player plays a card from their hand, set that index to the special value **nil**. Make sure to always remove the last one so that the # operator will return the correct size. 
+Here are two functions that could be useful in a card game. The first one swaps two cards around. The second removes the card at given index by swapping it to last place and then setting it to nil.
+
+```lua
+function swap(hand, index_a, index_b)
+	local temp=hand[index_a]
+	hand[index_a]=hand[index_b]
+	hand[index_b]=temp
+end
+
+function remove(hand, index)
+	swap(hand, index, #hand)
+	hand[#hand]=nil
+end
+
+function trace_hand(hand)
+	for i=1,#hand do
+		trace(hand[i],4)
+	end
+end
+
+local cards={13,23,21,12,3}
+
+trace_hand(cards)
+swap(hand,1,5)
+trace("after swap:",5)
+trace_hand(cards)
+remove(hand,2)
+trace("after remove:",2)
+trace_hand(cards)
+function TIC()
+	exit()
+end
+```
+### Exercise
+* Write function `add(hand, card_number)` that adds a card as the last one in the given array
+* Write function `contains(hand, card_number)` that returns true if the given card is in the hand. And returns false if not.
+* Arrays and the operations applied to them are a core topic in Computer Science. Read about algorithms from [Computer Science Field Guide](https://www.csfieldguide.org.nz/en/chapters/algorithms/whats-the-big-picture/)
 
