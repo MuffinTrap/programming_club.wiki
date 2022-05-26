@@ -497,12 +497,24 @@ In this example we look at different kinds of buttons and the state information 
 * A toggle button. Every time a toggle is clicked it changes state. A computer's power button is a toggle button. It turns the computer on and off. Also a ball point pen works like a toggle.
 * A switch button. This kind of button has two positions, on and off. A light switch is a switch button. When the button is in ON position, setting it to ON again does nothing.
 
+The thing we are interested in is when the something changes. To detect any kind of change, we need to know how the thing was before, how it is now and compare the two. For example if a cheeseburger used to cost 2 euro, but now it costs 5, it is clear that the price has changed. By comparing the old and new information, we can deduct how the information has changed.
+
+Here is a table showing all the possible states of the toggle button and the conclusion.
+| Old state | New state | Change? |
+| --- | --- | --- |
+| Up | Up | No change |
+| Up | Down | Button was pressed! |
+| Down | Down | No change |
+| Down | Up | Button was released! |
+
+From this we can see that when Old state differs from the new state, a change has taken place. And then depending on the states, we can know whethet the button was pressed down or released. In the case of toggle button, the only change we are interested in is when button is released.
+
 Study how each of the buttons work. Notice how the computer goes on and off only after you release the button.
 ``` lua
 buzzer_down=false
-toggle_down=false
-toggle_state=false
-switch_state=false
+toggle_prev=false
+toggle_on=false
+switch_on=false
 
 UP=0
 DOWN=1
@@ -520,18 +532,25 @@ end
 function TIC()
 	buzzer_down=btn(UP)
 	
-	if btn(DOWN) then
-		toggle_down=true
-	elseif toggle_down then
-		toggle_down=false
-		toggle_state=not toggle_state
+	-- Read current state
+	local toggle_now = btn(DOWN)
+	-- Check that and the previous state
+	if toggle_now==false and toggle_prev==true then
+		-- Set ON or OFF
+		if toggle_on==true then
+			toggle_on=false
+		else
+			toggle_on=true
+		end
 	end
+	-- Replace old state with new state
+	toggle_prev=toggle_now
 	
-	if btn(LEFT) and switch_state==true then
-		switch_state=false
+	if btn(LEFT) and switch_on==true then
+		switch_on=false
 	end
-	if btn(RIGHT) and switch_state==false then
-		switch_state=true
+	if btn(RIGHT) and switch_on==false then
+		switch_on=true
 	end
 
 
@@ -539,8 +558,8 @@ function TIC()
 	if buzzer_down then
 		print("BZZZZ!",10,10)
 	end
-	print("Computer is "..onoff(toggle_state),10,20)
-	print("Light is " .. onoff(switch_state),10,30)
+	print("Computer is "..onoff(toggle_on),10,20)
+	print("Light is " .. onoff(switch_on),10,30)
 end
 ```
 ### Exercises
