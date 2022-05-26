@@ -168,3 +168,51 @@ end
 ### Exercises
 * Create a `function draw_hand(x,y)` that draws a hand of cards to given (x,y) coordinates
 * Using the index twice in the for loop, make the number on the card to increase to create a straight flush. Give the starting number as parameter to the draw_hand(...) function.
+
+## Card trick
+Before moving on to draw more cards and hands, it is useful to be able to represent any card with a single number. This is possible because 
+* all the cards are different
+* there are exactly 52 cards
+* all the suits have the same set of values
+* all the values in a suit are sequential
+Given these conditions we can assign a unique number to each card:
+
+| Cards | A | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | J | Q | K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Hearts | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| Diamonds | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |
+| Clubs | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 |
+| Spades | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 |
+
+The trick is to find a way to change the unique number back to suit and value, to calculate them from the unique number.
+
+We can see that numbers 1 to 13 are Hearts, 14-26 are Diamonds and so on. A simple way to calculate the suit would be.
+```lua
+HEART=0
+DIAMOND=1
+CLUB=2
+SPADE=3
+function get_suit(card_number)
+	if card_number>=1 and card_number<=13 then
+		return HEART
+	elseif -- etc.
+end
+```
+But since every suit has the same number of cards and we have started the suits from 0, we can use the modulo to calculate the suit.
+```lua
+function get_suit(card_number)
+	return (card_number-1)%13
+end
+```
+This works because for numbers 1-13 the result will be 0, since dividing any number between 0 and 12 by 13 will be less than one. And for 13-25, the result will be between 1 and 2, but never 2.
+
+Using the suit calculation, we can get the value of the card. For the suit of hearts, the value is simply the card number. For the other suits, the trick is to remove the effect of the suit on the card_number. This is done by multiplying the suit by 13. Since heart suit is 0, this has no effect on that. For Diamonds it will substract 13 from the card number and the remaining number is the value of the card.
+```lua
+function get_value(card_number)
+	local suit=get_suit(card_number)
+	local suit_offset=suit*13
+	return card_number-suit_offset
+end
+```
+### Exercise
+* Create a new function `draw_card_number(x,y,card_number)` to draw the card indicated by the card number. This function should call your earlier function `draw_card(x,y,suit,value)` after you have calculated the suit and value
