@@ -349,5 +349,71 @@ end
 ### Exercise
 * Write function `add(hand, card_number)` that adds a card as the last one in the given array
 * Write function `contains(hand, card_number)` that returns true if the given card is in the hand. And returns false if not.
+### Extra detail
 * Arrays and the operations applied to them are a core topic in Computer Science. Read about algorithms from [Computer Science Field Guide](https://www.csfieldguide.org.nz/en/chapters/algorithms/whats-the-big-picture/)
 
+## Multiple arrays
+In a card game there is usually the main deck from which the cards are dealt to players. In code we can represent the deck and players' hands as arrays. When moving a value from one array to another it is important to remember to delete or otherwise remove it from the source array so that you don't end up with duplicates.
+
+When cards are dealt from the deck they are moved to hand arrays. Since arrays can change their size dynamically, this can be done be replacing the removed cards with **nil**, effectively making the array shorter. Another way is to define a constant value to represent "no card". In our card system it is natural to use value 0 as the "no card" indicator, since it is not a card_number.
+
+Both ways are valid, but the main thing is to choose one and stick to it! And whichever way you choose, it is a great idea to write helper functions to handle the actions that can be performed on arrays so that you don't have to manage indices and nil values in your game logic. The example below uses **nil**.
+
+In addition to the functions `add`, `remove` and `swap`, we need `move`, which moves a given value from one array to another. And a `contains`  which returns true if given value is in the given array. Notice how the move uses the other functions instead of repeating code. It also does not have to know whether the other functions use **nil** or 0 to represent "no value".
+
+```lua
+function contains(array, value)
+	for i=1,#array do
+		if array[i]==value then
+			return true
+		end
+	end
+	return false
+end
+
+function move(source, destination, value)
+	if contains(source,value) then
+		remove(source,value)
+		add(destination,value)
+	end
+end
+```
+### Exercises
+* Our `add` puts the value in the end of the array. Write function `wedge(array,value,index)` which inserts the value at the given index. Make sure to move the existing values out of the way and maintain their order.
+* Our `contain` only tells whether the value is in an array or not. Write function `find(array, value)` which returns the index of the value if it is in the array. If the value is not in the array, it should return 0. (Later on, depending on your program and data, it could return -1 or **nil** as well.)
+
+## Making a mess
+If you would know which cards are dealt to the players in a card game, someone could call that cheating! An essential part of games is luck and surprises. In computer terms, this means random numbers. Using random numbers, we can deal cards to players in random order or shuffle the deck before dealing.
+
+Lua supports generating random numbers using the function `math.random`. The "math" prefix means that it is a part of the Lua's standard math library. The function accepts different amount of parameters for different use cases. Calling it with a single parameter returns a number between 1 and that number. Calling it with two numbers returns a random number between those numbers.
+
+The example code tests the random number generator using our existing card functions. Pressing a key will randomize a new card and show it.
+```lua
+card_number=1
+function TIC()
+	cls(13)
+	if btnp(0) then
+		card_number=math.random(52)
+	end
+	print("Card number: "..card_number,10,10)
+	draw_card_number(10,30,card_number)
+end
+```
+The random number function does not know about previous numbers and might return the same number again sooner or later. So when you want to shuffle the deck, it is not a good idea to add 52 random card numbers to the deck array. A better idea is to add all cards from 1 to 52 and then shuffle the cards around.
+
+We already have the `swap` function and we can use the random generator with that to shuffle the deck. The example creates a deck with all the cards and then calls the swap function 200 times with random indices.
+```lua
+deck={}
+for i=1,52 do
+	deck[i]=i
+end
+for i=1,200 do
+	local s1=math.random(#deck)
+	local s2=math.random(#deck)
+	swap(deck,s1,s2)
+end
+```
+### Exercises
+* Create a deck and deal from it to two players, 5 cards each. Draw the hands on the screen.
+* When a button is pressed, have the deal happen again.
+* When another button is pressed, reset the state. When pressed again, deal the cards out one at a time; one press = one card dealt.
