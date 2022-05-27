@@ -473,3 +473,30 @@ function TIC()
 	exit()
 end
 ```
+### Exercise
+* Add sorting to the previous exercise and sort the cards after dealing them out.
+* Can you come up with a better sorting algorithm?
+
+## Grids
+So far we have been dealing with one dimensional arrays. One dimensional means that the array is like a list, with items in sequence one after another. A two dimensional array can represent a grid, like in excel, with rows and columns. It is possible to have an array of arrays to do that, but it is simpler at first to handle a grid using a one dimensional array. The drawback is that the grid must have a fixed width.
+
+For card game purposes, a fixed sized grid is very useful to place cards into. To create a 5 by 5 grid, you need to have an array with 5x5 values. The size of an array to represent a grid of *width* by *height* is always *width* * *height*.
+
+In a 5 by 5 grid, the first 5 values represent the first row. Values 6-10 represent the second row and so on. To draw such a grid on the screen using rectangles, you need to keep track of both column and row. To keep track of them both it is best to have two for loops, one inside the other.
+
+The example code draws our grid on the screen.
+```lua
+function TIC()
+	local SIZE=10
+	local width=5
+	local height=5
+	for row=1,height do
+		for column=1,width do
+			local x=column*SIZE
+			local y=row*SIZE
+			rectb(x,y,SIZE,SIZE,4)
+		end
+	end
+end
+```
+
