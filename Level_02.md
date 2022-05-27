@@ -417,3 +417,59 @@ end
 * Create a deck and deal from it to two players, 5 cards each. Draw the hands on the screen.
 * When a button is pressed, have the deal happen again.
 * When another button is pressed, reset the state. When pressed again, deal the cards out one at a time; one press = one card dealt.
+
+## ...and cleaning it up
+When you have dealt cards to the players, it is handy to get them sorted. Sorting values is a long studied problem in computer science and there are multiple ways to do it. An algorithm called Quicksort is usually the best, but this example will show a simpler (and slower) one called Bubble sort.
+
+When sorting an array the main idea is to compare values to each other and swap them around until they are in order. Meaning that the smallest value is at index 1 and the largest value is at the largest index. The starting state of the array can be anything from already sorted to being in reverse order. Also an array might contain the same value multiple times.
+
+The bubble sort works by comparing adjacent values and swapping them around if they are not in the correct order. Then it moves to the next pair of values and continues until the end. When the end is reached it starts again from the beginning. If no swaps occur between first and last index, the array has been sorted. This is a very slow way to sort, but very easy to implement.
+
+Here is the algorithm again, step by step:
+1. Set up a counter for swaps and init it to 0
+2. Set index to 1
+3. Compare value in index to value in index+1
+4. If value in index is larger, swap them and increase swap counter by one.
+5. Set index to index+1
+6. If index is equal to the size of array check the swap count.
+7. If swap count is larger than 0, go back to step 1.
+8. If swap count is 0, stop.
+
+The example implementation below uses a for loop until the second last index and a **goto** to start again. There are multiple ways to implement any algorithm. Always test your implementation!
+```lua
+function swap(array,s1,s2)
+    local t=array[s1]
+    array[s1]=array[s2]
+    array[s2]=t
+end
+
+function bubble_sort(array)
+	::start::
+	local swap_count=0
+	for i=1,#array-1 do
+		if array[i]>array[i+1] then
+			swap(array,i,i+1)
+			swap_count=swap_count+1
+		end
+	end
+	if swap_count>0 then
+		goto start
+	end
+end
+-- Testing the sort
+cards={}
+function TIC()
+	for i=1,12 do
+		cards[i]=math.random(80)
+	end
+	for i=1,#cards do
+		trace(cards[i],4)
+	end
+	trace("---",5)
+	bubble_sort(cards)
+	for i=1,#cards do
+		trace(cards[i],4)
+	end
+	exit()
+end
+```
