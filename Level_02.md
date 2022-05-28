@@ -234,9 +234,9 @@ We clearly need a way to represent a collection of arbitrary card numbers, that 
 
 Virtually every programming language has a way to declare Arrays or something similar to them. In Lua the way to declare an array of 5 values is to write:
 ```lua
-hand={25,6,3,12,15}
+Hand={25,6,3,12,15}
 ```
-This assigns a table containing five numbers to a variable named **hand**. Notice how the values of the table are surrounded by curly brackets. To access the values in the table we need to give an index into the table. In Lua the first index is 1. (In many other languages, the first index is 0).
+This assigns a table containing five numbers to a variable named **Hand**. Notice how the values of the table are surrounded by curly brackets. To access the values in the table we need to give an index into the table. In Lua the first index is 1. (In many other languages, the first index is 0).
 
 | **Table of card numbers**| |
 | --- | --- |
@@ -247,29 +247,29 @@ This assigns a table containing five numbers to a variable named **hand**. Notic
 | 4 | 12 |
 | 5 | 15 |
 
-The way to index into a table and to get the corresponding value is `table_name[index]`. Here notice the square brackets. To get the card numbers of this hand we use indices starting from 1:
+The way to index into a table and to get the corresponding value is `Table_name[index]`. Here notice the square brackets. To get the card numbers of this hand we use indices starting from 1:
 ```lua
-card_1=hand[1]
-card_2=hand[2]
+card_1=Hand[1]
+card_2=Hand[2]
 -- and so on.
 ```
 
 One more important feature of tables is that you can get the size of the table, which is the amount of values in it, by using the **#** operator. Here the variable card_amount will have the value 5.
 ```lua
-card_amount=#hand
+card_amount=#Hand
 ```
 
 Now that we know how to create tables, index into them and know their size, it becomes feasible to store and display hands of cards using them and for loops:
 ```lua
-hand={25,6,3,12,15}
-for card=1,#hand do
-	draw_card_number(x+CARD_WIDTH*(card-1),y,hand[card])
+Hand={25,6,3,12,15}
+for card=1,#Hand do
+	draw_card_number(x+CARD_WIDTH*(card-1),y,Hand[card])
 end
 ```
 
 ### Exercise
 * Test what happens if you index *outside the array*, by giving a number other than 1-5.
-* Write function `draw_hand_table(x,y,hand)` where the hand parameter is a table containing card numbers
+* Write function `draw_hand_table(x,y,Hand)` where the Hand parameter is a table containing card numbers
 
 ## Tables as Arrays
 As seen in the previous example, Lua has tables that are declared with curly brackets and values. Declared in this way, the table acts as an indexed array. Tables can do many other things too, and future examples will show how. For now though, we are only concerned with using them as arrays.
@@ -277,35 +277,39 @@ As seen in the previous example, Lua has tables that are declared with curly bra
 In the previous example we declared an array of 5 values and did not change it. However the size of an array can change and the contents can be modified.
 
 To declare an empty array just write the curly brackets without any values in between:
-`array={}`
+```lua
+Array={}
+```
 
 You can think of this as an array that has no values or as an array of very large size, where every value is the special value *nil*. To add values to the array, we use the indexing operator again. To set the value at index to 20, we write:
 ```lua
-array[1]=20
+Array[1]=20
 ```
 If there already is something at index 1, it is overwritten. You can insert values into any index, in any order. Any indices that are not inserted into, remain at the value **nil**.
 ```lua
-array[1]=20
-array[3]=53
+Array[1]=20
+Array[3]=53
 ```
 The # operator gives the array size by starting from index 1 and checking how many indices after that are not nil. So here #array would return 1, even when there is value also at index 3.
 
 Other special thing about arrays is that if you give an array as a parameter to function, and then change the array inside the function, the change persists after the function ends. What this means is that unlike numbers, which are copied when given as parameters, the array is not copied but the parameter is a reference to the array. In a way, what the function receives is the address of the array and not the array itself.
 
+For this reason we are using a capital initial letter in variable names that contain arrays. This is to help you remember which variables are arrays and which are numbers. Lua itself sets no rules how the variables should be named, this is just a convention to help a human to read the code and to avoid mistakes. Similarly how we have written the card symbol names in all caps, the different ways to name variables helps reader to spot errors.
+
 For example there could be function that clears an array by setting every value to 0.
 ```lua
-function set_to_zero(array)
-	for i=1,#array do
-		array[i]=0
+function set_to_zero(Array)
+	for i=1,#Array do
+		Array[i]=0
 	end
 end
-values={40,30,55}
-for i=1,#values do
-	trace(values[i])
+Values={40,30,55}
+for i=1,#Values do
+	trace(Values[i])
 end
-set_to_zero(values)
-for i=1,#values do
-	trace(values[i])
+set_to_zero(Values)
+for i=1,#Values do
+	trace(Values[i])
 end
 function TIC()
 	exit()
@@ -316,39 +320,39 @@ If you want to remove a value from array, for example when player plays a card f
 Here are two functions that could be useful in a card game. The first one swaps two cards around. The second removes the card at given index by swapping it to last place and then setting it to nil.
 
 ```lua
-function swap(hand, index_a, index_b)
-	local temp=hand[index_a]
-	hand[index_a]=hand[index_b]
-	hand[index_b]=temp
+function swap(Array, index_a, index_b)
+	local temp=Array[index_a]
+	Array[index_a]=Array[index_b]
+	Array[index_b]=temp
 end
 
-function remove(hand, index)
-	swap(hand, index, #hand)
-	hand[#hand]=nil
+function remove(Array, index)
+	swap(Array, index, #Array)
+	Array[#Array]=nil
 end
 
-function trace_hand(hand)
-	for i=1,#hand do
-		trace(hand[i],4)
+function trace_array(Array)
+	for i=1,#Arraydo
+		trace(Array[i],4)
 	end
 end
 
-local cards={13,23,21,12,3}
+local Cards={13,23,21,12,3}
 
-trace_hand(cards)
-swap(hand,1,5)
+trace_hand(Cards)
+swap(Cards,1,5)
 trace("after swap:",5)
-trace_hand(cards)
-remove(hand,2)
+trace_array(Cards)
+remove(Cards,2)
 trace("after remove:",2)
-trace_hand(cards)
+trace_array(Cards)
 function TIC()
 	exit()
 end
 ```
 ### Exercise
-* Write function `add(hand, card_number)` that adds a card as the last one in the given array
-* Write function `contains(hand, card_number)` that returns true if the given card is in the hand. And returns false if not.
+* Write function `add(Array, value)` that adds a value as the last one in the given array
+* Write function `contains(Array, value)` that returns true if the given value is in the array. And returns false if not.
 ### Extra detail
 * Arrays and the operations applied to them are a core topic in Computer Science. Read about algorithms from [Computer Science Field Guide](https://www.csfieldguide.org.nz/en/chapters/algorithms/whats-the-big-picture/)
 
@@ -361,26 +365,28 @@ Both ways are valid, but the main thing is to choose one and stick to it! And wh
 
 In addition to the functions `add`, `remove` and `swap`, we need `move`, which moves a given value from one array to another. And a `contains`  which returns true if given value is in the given array. Notice how the move uses the other functions instead of repeating code. It also does not have to know whether the other functions use **nil** or 0 to represent "no value".
 
+**Note!** If you simply would assign an array variable to another array variable, it would only assign the **adress** of that array, similarly to when an array is given as a parameter to a function. After such assignment, both variables point to the same array. Try it yourself ;)
+
 ```lua
-function contains(array, value)
-	for i=1,#array do
-		if array[i]==value then
+function contains(Array, value)
+	for i=1,#Array do
+		if Array[i]==value then
 			return true
 		end
 	end
 	return false
 end
 
-function move(source, destination, value)
-	if contains(source,value) then
-		remove(source,value)
-		add(destination,value)
+function move(Source, Destination, value)
+	if contains(Source,value) then
+		remove(Source,value)
+		add(Destination,value)
 	end
 end
 ```
 ### Exercises
-* Our `add` puts the value in the end of the array. Write function `wedge(array,value,index)` which inserts the value at the given index. Make sure to move the existing values out of the way and maintain their order.
-* Our `contain` only tells whether the value is in an array or not. Write function `find(array, value)` which returns the index of the value if it is in the array. If the value is not in the array, it should return 0. (Later on, depending on your program and data, it could return -1 or **nil** as well.)
+* Our `add` puts the value in the end of the array. Write function `wedge(Array,value,index)` which inserts the value at the given index. Make sure to move the existing values out of the way and maintain their order.
+* Our `contain` only tells whether the value is in an array or not. Write function `find(Array, value)` which returns the index of the value if it is in the array. If the value is not in the array, it should return 0. (Later on, depending on your program and data, it could return -1 or **nil** as well.)
 
 ## Making a mess
 If you would know which cards are dealt to the players in a card game, someone could call that cheating! An essential part of games is luck and surprises. In computer terms, this means random numbers. Using random numbers, we can deal cards to players in random order or shuffle the deck before dealing.
@@ -403,14 +409,14 @@ The random number function does not know about previous numbers and might return
 
 We already have the `swap` function and we can use the random generator with that to shuffle the deck. The example creates a deck with all the cards and then calls the swap function 200 times with random indices.
 ```lua
-deck={}
+Deck={}
 for i=1,52 do
-	deck[i]=i
+	Deck[i]=i
 end
 for i=1,200 do
-	local s1=math.random(#deck)
-	local s2=math.random(#deck)
-	swap(deck,s1,s2)
+	local s1=math.random(#Deck)
+	local s2=math.random(#Deck)
+	swap(Deck,s1,s2)
 end
 ```
 ### Exercises
@@ -437,18 +443,18 @@ Here is the algorithm again, step by step:
 
 The example implementation below uses a for loop until the second last index and a **goto** to start again. There are multiple ways to implement any algorithm. Always test your implementation!
 ```lua
-function swap(array,s1,s2)
-    local t=array[s1]
-    array[s1]=array[s2]
-    array[s2]=t
+function swap(Array,s1,s2)
+    local t=Array[s1]
+    Array[s1]=Array[s2]
+    Array[s2]=t
 end
 
-function bubble_sort(array)
+function bubble_sort(Array)
 	::start::
 	local swap_count=0
-	for i=1,#array-1 do
-		if array[i]>array[i+1] then
-			swap(array,i,i+1)
+	for i=1,#Array-1 do
+		if Array[i]>Array[i+1] then
+			swap(Array,i,i+1)
 			swap_count=swap_count+1
 		end
 	end
@@ -457,18 +463,18 @@ function bubble_sort(array)
 	end
 end
 -- Testing the sort
-cards={}
+Cards={}
 function TIC()
 	for i=1,12 do
-		cards[i]=math.random(80)
+		Cards[i]=math.random(80)
 	end
 	for i=1,#cards do
-		trace(cards[i],4)
+		trace(Cards[i],4)
 	end
 	trace("---",5)
-	bubble_sort(cards)
-	for i=1,#cards do
-		trace(cards[i],4)
+	bubble_sort(Cards)
+	for i=1,#Cardsdo
+		trace(Cards[i],4)
 	end
 	exit()
 end
