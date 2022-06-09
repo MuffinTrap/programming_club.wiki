@@ -50,6 +50,12 @@ function TIC()
 	draw_point(P2,2)
 end
 ```
+
+### Exercise
+* Use the [https://github.com/nesbox/TIC-80/wiki/line](line()) function to connect two points with a line. Create a function `connect(P1,P2,color)` that takes two points and draws a line between them.
+
+
+## Velocity as array
 To move a point around, we need it to have a velocity. Velocity means change of position over time. The unit of velocity is pixels per second, p/s. A point can have velocity in both x and y axis and thus it is useful to have the velocity to also be an array using the constants X and Y.
 
 To move the point P1 by velocity V1 the formula is: `P1' = P1 + V1 * TIME`, where P1' is the new position. The function TIC is called every 16 milliseconds or 1/60th of a second so that is our time.
@@ -119,3 +125,46 @@ Now that we have separated the position and velocity of a point our input will c
 * Limit velocity so that the point is not able to move too fast!
 * Create functions `add_vel(V1,V2)` and `sub_vel(V1,V2)` that add and substract two velocities and return a new velocity array or modify the first parameter.
 * Assign a velocity change to each button and use the functions in the input code
+
+## Acceleration as array
+Similar to how velocity means change of position over time, acceleration means change of velocity over time. In the previous example our input changed the velocity with an instant acceleration of 1. To have continuous acceleration, we need to modify the velocity over time.
+
+Simplest example of acceleration is gravity. To have a point affected by gravity we need to modify the velocity of that point over time with a constant acceleration. The example below shows how to apply acceleration. Notice that it is actually the same as the move_point function.
+```lua
+function accelerate(Velocity,Acc,t)
+	for i=X,Y do
+		Velocity[i]=Velocity[i]+Acc[i]*t
+	end
+end
+```
+
+Now we can define a gravity constant and have a point fall down.
+```lua
+-- Gravity point, velocity and acceleration
+Pg=create_point(120,4) -- Point at the top of the screen
+Vg=create_point(0,0) -- Initially no velocity
+Ag=create_point(0,5) -- Y is positive since we move down on the screen
+
+-- inside TIC()
+	accelerate(Vg,Ag,t)
+	move_point(Pg,Vg,t)
+	draw_point(Pg,3)
+```
+
+The complete formula for point moving by velocity and gravity is: `P1' = P1 + v * t + (a * t * t) / 2`, where P1 is the initial point, v is initial velocity, a is constant acceleration and t is time. The result is the new position P1' after time t has elapsed.
+
+In games both ways are used: if the acceleration and velocity can change because of player input or other factors, it is simpler to calculate the new position from the previous one in each frame. But if the acceleration and velocity do not change, then it is simpler (and more accurate) to calculate using elapsed time.
+
+For example when someone shoots a projectile, it is simpler to calculate the position using elapsed time, since nothing can change the trajectory.
+
+### Exercise
+* Make the player controlled point fall under constant gravity.
+* Instead of changing the velocity by pressing the keys, change the direction of gravity.
+
+## Measuring time
+To calculate how much time has been elapsed, TIC-80 provides a function [https://github.com/nesbox/TIC-80/wiki/time](time()) that returns the amount of milliseconds since the game started. To convert this to seconds, simply divide it by 1000.
+
+To measure time between two events, we need to store timestamps. Timestamp is simply the value that time() returned when the event happened. For example to record time between button presses, you would store a timestamp when the button is first pressed. Then when that button is pressed again, you would take a new timestamp and subtract the previous one from it to know how much time has passed between the button presses.
+
+## Shooting a cannon
+
