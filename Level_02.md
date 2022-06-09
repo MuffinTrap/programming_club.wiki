@@ -214,6 +214,19 @@ function get_value(card_number)
 	return card_number-suit_offset
 end
 ```
+
+The functions above work, but are a bit longer than necessary. The versions below produce the same results using integer division and modulo. Integer division is same as division and the result is rounded down. Modulo is integer division, but it returns the part left over: the remainder.
+For example `7/5` with integer division is 1 (7 divided to 5 is a bit more than 1, or 5 fits only once in 7) and with modulo is 2 (the result of integer division multiplied by 5 subtracted from 7)
+```lua
+-- Integer division is //
+function get_suit(card_number)
+	return (card_number-1)//13
+end
+-- Modulo is %
+function get_value(card_number)
+	return (card_number-1)%13
+end
+```
 ### Exercise
 * Create a new function `get_card_number(suit,value)` that takes suit and value as parameters and returns the card number.
 * Create a new function `draw_card_number(x,y,card_number)` to draw the card indicated by the card number. This function should call your earlier function `draw_card(x,y,suit,value)` after you have calculated the suit and value
