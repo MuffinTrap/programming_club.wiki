@@ -659,7 +659,7 @@ The main point is in the init() where the player hands are created by setting ea
 * Divide the game into turns. On their turn each player can either draw or fold. If they fold, they are no longer dealt any cards and cannot win even if they have the highest score in the end.
 
 ## One more card trick
-We are almost ready to make all kinds of card games. We know how to init a deck, deal the cards and handle any amount of players. The last thing we need is to keep track which way the cards are facing. A card can be either visible or hidden: we see either the value or the back side. The trick is that we don't need extra variables to store the state of a card. As we are using values 1 to 52 to identify the cards and the value of 0 means *no card* we can flip a card simply by multiplying the card number by -1.
+We are almost ready to make all kinds of card games. We know how to init a deck, deal the cards and handle any amount of players. The last thing we need is to keep track which way the cards are facing. A card can be either visible or hidden: we see either the value or the back side. The trick is that we don't need extra variables to store the state of a card. As we are using values 1 to 52 to identify the cards and the value of 0 means *no card*, we can flip a card simply by multiplying the card number by -1. This preserves the absolute value of the card which identifies it. To flip it back again, we multiply again by -1, since multiplying two negative numbers produces a positive one.
 
 The logic is that when drawing cards with the `draw_card(card_number,x,y)` function, we have three different cases:
 * If the card number is 1 or greater, calculate suit and value and draw the card.
@@ -668,3 +668,19 @@ The logic is that when drawing cards with the `draw_card(card_number,x,y)` funct
 
 ```lua
 function draw_card(card_number,x,y)
+	if card_number>0 then
+		local suit=get_suit(card_number)
+		local value=get_value(card_number)
+		draw_card_vs(value,suit,x,y)
+	elseif card_number<0 then
+		draw_card_back(x,y)
+	end
+end
+```
+### Exercise
+* Modify your card drawing code to support flipped cards.
+* Come up with a nice design for the back of card. Use sprites or drawing functions.
+
+## End of level 2
+You are now ready to make the next game, which is the memory game.
+
