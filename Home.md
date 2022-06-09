@@ -1,28 +1,38 @@
 ## Introduction
 A tutorial for learning the very beginner basics of game programming. The language used is Lua (https://en.wikipedia.org/wiki/Lua_(programming_language)) and the method is the TIC-80 fantasy console (https://tic80.com/). Lua is a very simple and forgiving programming language and TIC-80 is a sort of all-in-one program for creating small games. It contains the editors for code, sprites, sound and music creation. It also provides many useful functions for game development.
 
-Lean all programming things, such as variables, functions, parameters, control structures and data types. Lessons and examples are arranged in a logical order that will give you more knowledge and tools as you progress. Several simple games are also part of the tutorial.
+Learn all programming things, such as variables, functions, parameters, control structures and data types. Lessons and examples are arranged in a logical order that will give you more knowledge and tools as you progress. Several simple games are also part of the tutorial.
 
 The tutorial is broken down to levels. Each level contains multiple topics. Along with these topics there are game projects in which you get to utilize everything you have learned so far.
 ### Level 1
-This level covers the fundamental concepts needed to write a small interactive program and teaches how to make custom functions and different uses of variables.
+This level covers the fundamental concepts needed to write a small interactive program and teaches how to make custom functions and different uses of variables. You will also learn how to handle input from keyboard and mouse and to make a simple game react to that input.
 
 Covered topics: Variables: numbers, booleans. Calling functions, function parameters. If and else. Clearing the screen and drawing, simple input and cursor position detection.
 
 ### Level 2
-This level adds tools to handle arbitrary number of objects and managing their state.
+This level adds tools to handle arbitrary number of values using arrays and for-loops. This facilitates more complex games with multiple players and random elements.
 
-Covered topics: for-loops, creating and accessing arrays and objects, object state, measuring time.
+Covered topics: for-loops, creating and accessing arrays and arrays of arrays. Grids and grid input handling.
 
 ### Level 3
-After this level it is possible to start making a simple game such as Asteroids, Lunar Lander, Space War, Gorillas, Breakout, Snake etc.
+This level adds the magic of things moving by themselves. The movement is enabled by measuring time and performing simple physics calculations. This enables you to make games where things happen in real time and timing matters.
 
-Covered topics: simple physics calculations for speed and acceleration, simple collision detection, game loop and game states, drawing sprites, playing sounds.
+Covered topics: measuring time, calculating a new position from velocity and acceleration, introduction to vector math.
 
 ### Level 4
-This level gives high level concepts that enable making more complex games with simple AI such as Gauntlet, Galaxia, Donkey Kong, Tetris etc.
+This level teaches more about vector mathematics and 2D rotation. This in turn enables more complex collision detection and camera movement.
 
-Covered topics: Simple AI, level generation, complex collision to environment, graphical effects, score counting.
+Covered topics: level generation, trajectories, complex collision to environment, particle effects.
+
+### Level 5
+This level is all about AI. From simply going towards player to making decisions based on player actions.
+
+Covered topics: pathfinding, making predictions and decisions, distance calculation, creating an AI manager.
+
+### Level 6
+In this level we are starting to grow out of the limitations of TIC-80. To make even more complex games it is necessary to be able to reuse code more efficiently and to separate it to multiple files.
+
+Covered topics: emulating the TIC-80 in Löve 2D, how to make a multi-file project, reading files, automated testing.
 
 ## TIC-80 quick quide
 * Download from the official site: https://tic80.com/create
