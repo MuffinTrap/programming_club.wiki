@@ -117,5 +117,5 @@ Now that we have separated the position and velocity of a point our input will c
 ```
 ### Exercises
 * Limit velocity so that the point is not able to move too fast!
-* Create functions `add_vel(V1,V2)` and sub_vel(V1,V2) that add and substract two velocities and return a new velocity array.
+* Create functions `add_vel(V1,V2)` and `sub_vel(V1,V2)` that add and substract two velocities and return a new velocity array or modify the first parameter.
 * Assign a velocity change to each button and use the functions in the input code
