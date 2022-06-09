@@ -198,10 +198,10 @@ function get_suit(card_number)
 	elseif -- etc.
 end
 ```
-But since every suit has the same number of cards and we have started the suits from 0, we can use the modulo to calculate the suit.
+But since every suit has the same number of cards and we have started the suits from 0, we divide the number by 13 and round down using `math.floor`
 ```lua
 function get_suit(card_number)
-	return (card_number-1)%13
+	return math.floor((card_number-1)/13)
 end
 ```
 This works because for numbers 1-13 the result will be 0, since dividing any number between 0 and 12 by 13 will be less than one. And for 13-25, the result will be between 1 and 2, but never 2.
@@ -484,11 +484,9 @@ end
 * Can you come up with a better sorting algorithm?
 
 ## Grids
-So far we have been dealing with one dimensional arrays. One dimensional means that the array is like a list, with items in sequence one after another. A two dimensional array can represent a grid, like in excel, with rows and columns. It is possible to have an array of arrays to do that, but it is simpler at first to handle a grid using a one dimensional array. The drawback is that the grid must have a fixed width.
-
 For card game purposes, a fixed sized grid is very useful to place cards into. To create a 5 by 5 grid, you need to have an array with 5x5 values. The size of an array to represent a grid of *width* by *height* is always *width* * *height*.
 
-In a 5 by 5 grid, the first 5 values represent the first row. Values 6-10 represent the second row and so on. To draw such a grid on the screen using rectangles, you need to keep track of both column and row. To keep track of them both it is best to have two for loops, one inside the other.
+In a 5 by 5 grid, the first 5 values represent the columns on the first row. Values 6-10 represent the second row and so on. To draw such a grid on the screen using rectangles, you need to keep track of both column and row. To keep track of them both it is best to have two for loops, one inside the other.
 
 The example code draws our grid on the screen.
 ```lua
@@ -505,4 +503,168 @@ function TIC()
 	end
 end
 ```
+Every square in the grid has an unique index. This index is determined the same way that the card number was earlier. But instead of values and suits, here we have columns and rows. The math, however, is exactly the same.
 
+To get the index of the square that is on the 3rd column on the first row, we simply take the column value: 3. This is because the first row is considered the zero row. And thus the index is equal to column + width * row -> index = 3 + 5 * 0.
+
+To say it in another way, you can think of the index starting from 1. On the first row we have traversed zero full rows, so we multiply the row width with 0.
+On the second row (row index 1), we have traversed one full row in addition to the current column. So the width is multiplied with 1.
+
+In any case: the function to get the index of a square in the array (with rows and columns starting from 1) is:
+```lua
+index = column + width * (row-1)
+```
+
+### Exercises
+* Draw the index number of each square on the grid.
+* Declare a variable target and set it to a number. Draw the square with a matching index with a different color.
+* Write a function that returns the row and colum of a given index. To return multiple values, simply separate them by comma. When saving the results, separate variables with comma, like we did with the mouse() function. Here is an example that returns two values:
+```lua
+function base_squared(x)
+	return x, x*x
+end
+base, square = base_squared(2)
+```
+
+## Grid button input
+Many games with a top down perspective use a grid to control the movement of the player and enemies. Each game object is assigned a square index and they are drawn on the grid using that index. Also checking for collisions becomes simple: the game just needs to check if the indices are equal.
+To move around in a grid, we need to convert a direction key press to a change in the player's index. We also need to prevent the player from going outside the grid.
+
+Here again the logic is the same that was used in selecting the value and suit of a card using the arrow keys. Left and right change the column, up and down change the row. If checks are used to prevent invalid values: those that would place the player outside the grid.
+
+### Exercises
+* Add button input to change the value of the target variable created in previous exercises.
+* Prevent the target value becoming invalid.
+
+## Grid mouse input
+To easily select a square from the grid using a mouse, we need to figure out the square the mouse pointer is in. The simple solution would be to just test each square against the mouse position. This would work for our 5x5 grid, since the difference between the best case where the mouse is inside the first square, and the worst case where it is outside the grid, is just 24 checks. But for a 100x100 grid it is already 10 000 checks, which will start to slow things down even on a modern computer (also the TIC-80 is very slow) since these checks are usually made each frame. 
+
+We need to find a way to know the target square in constant time. That means that we get the result in the same time regardless of how big the grid is and where the mouse is. The idea is to calculate the difference between the cursor position and the upper left corner of the grid. From this difference we can calculate how far inside the grid the cursor is both in terms of rows and columns. Then we use the obtained row and column values to calculate the index.
+
+The algorithm is:
+1. Check if mouse is inside or outside the grid. Use the size of the grid in the *point inside a rectangle* check.
+2. If the mouse is inside the grid, subtract the upper left position of the grid from the cursor position. The cursor value is now in *grid coordinates*. This is similar to what was done with grapping the wool shirt in the wool shirt game.
+3. Divide the cursor x and y values with the size of a square and store the results. The results tell us how far in the grid the cursor is.
+4. The results are fractional numbers (numbers with decimals). To get the row and column, round them down using `math.floor()` function.
+5. Use the rounded down values to calculate the index of the square where the mouse is.
+
+### Exercises
+* Implement the algorithm for mouse input.
+* Change the target square when user clicks on a square.
+* Add another variable hovered, which is used to store the index of the square the mouse is hovering over currently.
+
+## Array of arrays
+Since the grid is rectangular, that is every row has the same width, it is easy to store in an array. But for some situations the best solution is to store arrays in an array. For example in multiplayer card games each player's hand is an array. To facilitate any number of players, it is handy to store all the hands in one array. This way each player can have a different amount of cards in their hand and we can iterate through all the players easily and refer to a player using an array index.
+
+The example code shows a simple card game where each player is dealt 5 cards and the player with most points wins. It uses many of the array functions created earlier.
+```lua
+PLAYER_AMOUNT=4
+HAND_SIZE=5
+Players={}
+Deck={}
+
+-- Array functions
+function swap(Array,s1,s2)
+    local t=Array[s1]
+    Array[s1]=Array[s2]
+    Array[s2]=t
+end
+
+function move(Source, Destination, value)
+	if contains(Source,value) then
+		remove(Source,value)
+		add(Destination,value)
+	end
+end
+
+function add(Array, value)
+	Array[#Array+1]=value
+end
+
+function contains(Array, value)
+	for i=1,#Array do
+		if Array[i]==value then
+			return true
+		end
+	end
+	return false
+end
+
+function remove(Array, index)
+	swap(Array, index, #Array)
+	Array[#Array]=nil
+end
+
+function sum(Array)
+	local result=0
+	for i=1,#Array do
+		result=result+Array[i]
+	end
+	return result
+end
+
+-- Game functions
+function shuffle()
+	for i=1,200 do
+		local s1=math.random(#Deck)
+		local s2=math.random(#Deck)
+		swap(Deck,s1,s2)
+	end
+end
+
+function init()
+	for i=1,52 do
+		Deck[i]=i
+	end
+	shuffle()
+	for p=1,PLAYER_AMOUNT do
+		Players[p]={}
+	end
+end
+
+function deal()
+	for i=1,HAND_SIZE do
+		for p=1,#Players do
+			move(Deck,Players[p],#Deck)
+		end
+	end	
+end
+
+winner=0
+function TIC()
+	cls(0)
+	if btnp(0) then
+		init()
+		deal()
+		winner=0
+	end
+
+	local highest=0
+	for p=1,#Players do
+		local score=sum(Players[p])
+		print("Player "..p.." score is "..score,10,10*p)
+		if score>highest then
+			highest=score
+			winner=p
+		end
+	end
+	print("Player "..winner.." wins!",10,10+10*PLAYER_AMOUNT,5)
+end
+```
+The main point is in the init() where the player hands are created by setting each value of the Players array to be an empty array: `Players[i] = {}` These arrays are then accessed by indexing. If you would need to get the second card of the third player you would write: `card = Players[3][2]`
+
+### Exercises
+* Print or draw the hands of players
+* Change the logic of the game so that with each press of a button only one card is dealt to each player. The scores update with each press and the winner is shown when all players have been dealt 5 cards.
+* Divide the game into turns. On their turn each player can either draw or fold. If they fold, they are no longer dealt any cards and cannot win even if they have the highest score in the end.
+
+## One more card trick
+We are almost ready to make all kinds of card games. We know how to init a deck, deal the cards and handle any amount of players. The last thing we need is to keep track which way the cards are facing. A card can be either visible or hidden: we see either the value or the back side. The trick is that we don't need extra variables to store the state of a card. As we are using values 1 to 52 to identify the cards and the value of 0 means *no card* we can flip a card simply by multiplying the card number by -1.
+
+The logic is that when drawing cards with the `draw_card(card_number,x,y)` function, we have three different cases:
+* If the card number is 1 or greater, calculate suit and value and draw the card.
+* If the card number is 0, don't draw anything.
+* If the card number is negative, draw a backside.
+
+```lua
+function draw_card(card_number,x,y)
