@@ -64,5 +64,6 @@ The lessons are collected in the Wiki. Each lesson consists of an explanation, s
 2. [Game: Sakarin villapaitapeli](Game_villapaita)
 3. [Level 2](Level_02)
 4. [Game: Memory game](Game_memory)
+5. [Level 3](Level_03)
 
 
