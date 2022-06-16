@@ -56,3 +56,202 @@ When doing a game, you can break the process down to phases:
 * Juice is anything that makes the game feel and look more interesting and more alive.
 * In this game you can enhance the feeling of coldness by using a blue background and drawing thin, sharp shapes over it to capture the feeling of ice.
 * Similarly, when the shirt has been placed, use soft shapes and warm colours to create a feeling of warmth and safety.
+
+## Example implementation
+
+This is an example implementation you can check if you feel stuck or want to check how the game could be done.
+```lua
+-- Constants
+DEBUG=false
+SPR_SZ=8
+SCR_W=240
+SCR_H=136
+-- Colors
+COLD=9
+ICE=11
+WARM=3
+SUN=4
+-- Sprites
+HAND=0
+GRAB=2
+HAND_SPR_SZ=2
+SAKARI=4
+SAKARI_SPR_SZ=4
+SHIRT=8
+SHIRT_SPR_SZ=4
+
+--Mouse and hand sprite
+hand_x=96
+hand_y=24
+mouse_left=false
+hand_sz=HAND_SPR_SZ*SPR_SZ
+
+-- Dragging
+dragging=false
+drag_x=0
+drag_y=0
+
+-- Game state
+on_point=false
+warm_time=0
+first_grab=true
+
+-- Start positions and sizes
+shirt_x=30
+shirt_y=76
+shirt_sz=SHIRT_SPR_SZ*SPR_SZ
+
+sakari_sz=SAKARI_SPR_SZ*SPR_SZ
+--center sakari
+sakari_x=SCR_W/2-sakari_sz/2
+sakari_y=SCR_H/2-sakari_sz/2
+--Where the goal is related
+--to sakari
+goal_offset_x=SPR_SZ/2
+goal_offset_y=SPR_SZ/2
+goal_sz=SPR_SZ
+goal_x=sakari_x-goal_offset_x
+goal_y=sakari_y-goal_offset_y
+
+function draw_spr(i,x,y,sz)
+	spr(i,x,y,0,1,0,0,sz,sz)
+end
+
+function draw_tri(x,y,c)
+	tri(x-12,y-10,
+	x+20,y+2,
+	x,y+14,
+	c)
+end
+
+function draw_bg(elapsed)
+	cls(COLD)
+	draw_tri(SCR_W/6,30,ICE)
+	draw_tri(SCR_W-20,70,ICE)
+	draw_tri(SCR_W/2,20,ICE)
+	draw_tri(0,SCR_H-20,ICE)
+	if elapsed>1 then
+		circ(SCR_W/2,SCR_H/2,elapsed*2,SUN)
+		circ(SCR_W/2,SCR_H/2,elapsed,WARM)		
+	end
+end
+
+function draw_shirt(x,y,sz,guide)
+	--guide player to shirt
+	if guide then
+		circb(x+sz/2,y+sz/2,sz*0.75,WARM)
+	end
+	draw_spr(SHIRT,x,y,SHIRT_SPR_SZ)
+	
+	if DEBUG then
+		rectb(x,y,sz,sz,5)
+	end
+end
+
+function draw_goal(x,y,sz,fill)
+	if DEBUG then
+		if fill then
+			rect(x,y,sz,sz,4)
+		else
+			rectb(x,y,sz,sz,4)
+		end
+	end
+end
+
+function draw_sakari(x,y,sz,warm)
+	draw_spr(SAKARI,x,y,SAKARI_SPR_SZ)
+	
+	if DEBUG then
+		rectb(x,y,sz,sz,3)
+	end
+end
+
+function draw_hand(x,y,sz,grab)
+	local hand_spr=HAND
+		if grab then
+			hand_spr=GRAB
+		end
+	draw_spr(hand_spr,x,y,HAND_SPR_SZ)
+	
+	if DEBUG then
+		if grab then
+			rect(x,y,sz,sz,6)	
+		else
+			rectb(x,y,sz,sz,6)	
+		end
+	end
+end
+
+function point_in_rect(x,y,rx,ry,rw,rh)
+	if x>=rx and x<rx+rw
+	and y>ry and y<ry+rh then
+		return true
+	else
+		return false
+	end
+end
+
+function read_mouse()
+	-- we only need x,y and left button
+	mouse_x,mouse_y,mouse_left,b,c,d=mouse()
+end
+
+function TIC()
+	read_mouse()
+	
+	--mouse is the center of hand
+	hand_x=mouse_x+hand_sz/2
+	hand_y=mouse_y+hand_sz/2
+	
+	-- Listen to mouse button
+	if mouse_left then
+		--mouse is now down, are we dragging?
+		if not dragging then
+			if point_in_rect(hand_x,hand_y,
+				shirt_x,shirt_y,shirt_sz,shirt_sz) then
+				-- start dragging and calculate offset
+				dragging=true
+				first_grab=false
+				drag_x=hand_x-shirt_x
+				drag_y=hand_y-shirt_y
+			end
+		end
+	else
+		-- mouse is not down, were we dragging?
+		if dragging then
+			dragging=false
+		end
+	end
+
+	-- When dragging, move the shirt
+	if dragging then
+		shirt_x=hand_x-drag_x
+		shirt_y=hand_y-drag_y
+	end
+	
+	-- Check if shirt is in goal area
+	if point_in_rect(shirt_x,shirt_y,
+		goal_x,goal_y,goal_sz,goal_sz) 
+		then
+		on_point=true
+		shirt_x=sakari_x
+		shirt_y=sakari_y
+		
+		if warm_time<SCR_H/2 then
+			warm_time=warm_time+1
+		end
+	else
+		on_point=false
+		
+		if warm_time>0 then
+			warm_time=warm_time-2
+		end
+	end			
+
+	draw_bg(warm_time)
+	draw_sakari(sakari_x,sakari_y,sakari_sz)
+	draw_goal(goal_x,goal_y,goal_sz,on_point)
+	draw_shirt(shirt_x,shirt_y,shirt_sz,first_grab)
+	draw_hand(mouse_x,mouse_y,hand_sz,mouse_left)
+end
+```
