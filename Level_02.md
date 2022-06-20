@@ -566,6 +566,76 @@ The algorithm is:
 * Change the target square when user clicks on a square.
 * Add another variable hovered, which is used to store the index of the square the mouse is hovering over currently.
 
+## Simple UI buttons
+Using the mouse and button states we learned in Level 1, we can implement simple buttons and other areas (such as grid cells) that player can click on the mouse. The idea here is to make sure that the click happens inside the given area: the mouse button is pressed and released over the same button. By having a global mouse state, we can make a function `button(x,y,w,h,text,color)` that returns true if mouse was clicked on the given area. We can then use this function inside an if check to make changes in our game.
+
+This example code draws a button that changes the background color:
+```lua
+-- Global mouse state
+mouse_x=0
+mouse_y=0
+mouse_left=false
+mouse_down_x=0
+mouse_down_y=0
+mouse_down=false
+mouse_click=false
+
+function read_mouse()
+	local b,c,d
+	mouse_click=false
+	mouse_x,mouse_y,mouse_left,b,c,d=mouse()
+	if mouse_left~= mouse_down then
+		mouse_click=mouse_down
+		if mouse_left then
+			mouse_down_x=mouse_x
+			mouse_down_y=mouse_y
+		end
+	end
+	mouse_down=mouse_left
+end
+
+function point_in_rect(x,y,rx,ry,rw,rh)
+	return x>=rx and x<rx+rw
+	and y>=ry and y<ry+rh
+end
+
+function button(x,y,w,h,text,color)
+	rect(x,y,w,h,color)
+	print(text,x+2,y+2,12)
+	
+	if mouse_click then
+		local pressed=point_in_rect(
+			mouse_down_x,mouse_down_y,
+			x,y,w,h)
+		local released=point_in_rect(
+			mouse_x,mouse_y,
+			x,y,w,h)
+		if pressed and released then
+			return true
+		end
+	end
+	
+	return false
+end
+
+bg_color=13
+
+function TIC()
+	read_mouse()
+	cls(bg_color)
+	
+	local clicked=button(100,100,40,10,"Change",4)
+	if clicked then
+		bg_color=10+(bg_color+1)%4
+	end
+	
+	rect(mouse_x,mouse_y,4,4,3)	
+end
+```
+### Exercises
+* Try having an array of buttons and navigating between them using the arrow keys. Highlight the selected button.
+* The `print()` returns the width of the printed text. Use this information to automatically set the width of the button so that the text always fits.
+
 ## Array of arrays
 Since the grid is rectangular, that is every row has the same width, it is easy to store in an array. But for some situations the best solution is to store arrays in an array. For example in multiplayer card games each player's hand is an array. To facilitate any number of players, it is handy to store all the hands in one array. This way each player can have a different amount of cards in their hand and we can iterate through all the players easily and refer to a player using an array index.
 
@@ -694,6 +764,66 @@ end
 * Modify your card drawing code to support flipped cards.
 * Come up with a nice design for the back of card. Use sprites or drawing functions.
 
+## Simple timer and animation
+Measuring time is handled in level 3, but for the next game project you will likely need a simple timer to show the player messages and to stop input for a little while so that player has time to see what happens when they click on the cards.
+
+This timer is also useful for actions that take a long press instead of a click. For example a confirmation button could use this mechanic.
+
+To make a simple timer, we just need a constant time expressed in frames and a timer variable that counts down from that value. When we want to start the timer, we set the variable to the constant value. Then if the timer has value greater than zero, we decrease it by and show a message and/or pause the game. When timer reaches zero we continue the game.
+
+The example code adds a timer to the button example shown earlier. When player has changed the color, a timer starts during which they need to press the confirm button. If the button is pressed, the color change stays in effect. Otherwise it is reverted. We also draw a bar that gets smaller as timer counts down.
+
+```lua
+-- Mouse state 
+-- and
+-- button() function here
+
+bg_color=13
+prev_color=bg_color
+
+-- 2 seconds to confirm
+CONFIRM_TIME=60*2
+timer=0
+SCR_W=240
+
+function TIC()
+	read_mouse()
+	cls(bg_color)
+	
+	-- Choose what to draw 
+	-- based on the timer
+	if timer==0 then		
+		local clicked=button(100,100,40,10,"Change",4)
+		if clicked then
+			-- Start the timer
+			timer=CONFIRM_TIME
+			-- Save current color
+			prev_color=bg_color
+			bg_color=10+(bg_color+1)%4
+		end
+	else
+		timer=timer-1
+		if timer==0 then
+			bg_color=prev_color
+		end
+		
+		-- Time indicator bar on top
+		local time_left=timer/CONFIRM_TIME
+		rect(0,0,SCR_W,10,1)
+		rect(0,0,SCR_W*time_left,10,4)
+		print("Are you sure?",SCR_W/2,2,12)
+		
+		local confirm=button(100,100,50,10,"Confirm",4)
+		if confirm then
+			timer=0
+		end
+	end
+		
+	rect(mouse_x,mouse_y,4,4,3)	
+end
+```
+
+
 ## End of level 2
-You are now ready to make the next game, which is the memory game.
+You are now ready to make the next game, which is the [memory game](Game_memory)
 
