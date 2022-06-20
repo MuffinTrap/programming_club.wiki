@@ -34,8 +34,11 @@ This game project should be done after completing level 2.
 3. Draw an end screen:
 * Show the pairs found by each player.
 * Show the winning player.
-* Add a button on the screen to start the game again. Pressing a button works the same way as flipping a card.
-* Add buttons on the screen to change the number of players.
+
+4. Extras
+* Add buttons to change the number of players before the game starts.
+* Add a button start the game. This can also be shown on the end screen to return back to player amount selection.
+
 
 ## Make sure players know what is going on.
 * Assing each player a color.
