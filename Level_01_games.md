@@ -1,0 +1,7 @@
+Here is a list of games that you can create after learning everything in level 1. They are listed approximately in order increasing complexity.
+
+## Guess the number
+One of the most simplest "games". Features button input and if-checks.
+
+## [Sakarin villapaitapeli (Sakari's Wool Shirt Game)](Game_villapaita)
+A timeless classic. Features dragging and dropping with the mouse.
