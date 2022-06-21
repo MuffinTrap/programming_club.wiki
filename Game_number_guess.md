@@ -27,7 +27,11 @@ In this very simple game the player tries to guess a number, that has been rando
 -- desc:   guess the secret number
 -- script: lua
 
+UP=0
+DOWN=1
+BTN_A=4
 MAX=10
+
 correct=0
 guess=0
 result=0
@@ -42,13 +46,14 @@ end
 -- game starts
 init()
 function TIC()
+
 	cls(0)
 	
 	-- Debug
 	--print(correct,0,0)
 	-- 
-
 	local print_x=40
+	
 	print("Guess the number between 1 and "..MAX,print_x,40,4)
 	print("Your guess: "..guess,print_x,50,5)
 	print("Press Z to submit",print_x,60,4)
@@ -56,12 +61,12 @@ function TIC()
 	local found=(result==0)
 	
 	if found then
-		if btnp(4) then
+		if btnp(BTN_A) then
 			init()
 		end
 	else
-		if btnp(0) then guess=guess+1 end
-		if btnp(1) then guess=guess-1 end
+		if btnp(UP) then guess=guess+1 end
+		if btnp(DOWN) then guess=guess-1 end
 		
 		-- Limit guess to possible values
 		if guess<1 then
@@ -70,7 +75,7 @@ function TIC()
 			guess=MAX
 		end
 		
-		if btnp(4) then
+		if btnp(BTN_A) then
 			if guess==correct then
 				result=0
 			elseif guess<correct then
@@ -94,4 +99,5 @@ function TIC()
 	end
 	
 end
+
 ```
