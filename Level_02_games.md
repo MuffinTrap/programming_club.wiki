@@ -1,6 +1,6 @@
 These games can be completed after getting through material presented in level 2. They all use an array and/or grid in one way or another.
 
-## Quiz
+## [Quiz](Game_quiz)
 Pick the correct answer in a multiple choice quiz game.
 
 ## Tic Tac Toe
