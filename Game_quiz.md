@@ -1,4 +1,4 @@
-This game uses arrays to store several multiple choice questions. The order of questions and the order of answers are randomized. After all questions a score is displayed.
+This level 2 game uses arrays to store several multiple choice questions. The order of questions and the order of answers are randomized. After all questions a score is displayed.
 
 ## List of features
 * An array of arrays containing the questions and choices
