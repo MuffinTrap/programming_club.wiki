@@ -3,7 +3,7 @@ These games can be completed after getting through material presented in level 2
 ### [Quiz](Game_quiz)
 Pick the correct answer in a multiple choice quiz game.
 
-### Tic Tac Toe
+### [Tic Tac Toe](Game_tictac)
 Place Xs and Os on a 3x3 grid.
 
 ### Color Duel
