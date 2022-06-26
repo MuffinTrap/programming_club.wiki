@@ -104,6 +104,44 @@ end
 ### Exercise
 Using the drawing functions, draw your favourite flag. See the [gallery at Wikipedia](https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags) for inspiration
 
+## Random numbers
+All of the random functions are perfectly predictable in a sense that they will do the same thing every time. presuming the parameters given are the same every time. No matter how many times you call circ(100,00,10,6), the circle will be drawn in the same position and will be of same size. In all other ways too, the computer is predictable and that is great. But for games it is important to have the element of chance and randomness. Without a way to randomize things, the only kind of games possible would be deterministic games, such as chess. Dice games and card games, would be impossible (or someone would have to write very long lists of numbers (and someone else would try to memorize those numbers to get an advantage)).
+
+Luckily, Lua offers a way to get a random number (or at least, a random *enough*). Calling a function `math.random()` will return a fractional number between 0 and almost 1, meaning that the largest number possible is as close to one as possible. But calling it with a single argument returns an integer between 1 and that number. Calling with two arguments works similarly, but the returned number is between the given ones.
+
+Here is a summary:
+| Call | Smallest possible | Largest Possible | Examples |
+| --- | --- | --- | --- |
+| math.random( ) | 0.0 | 0.9999999... | 0.14, 0.562, 0.94 |
+| math.random(N) | 1 | N | (7)-> 1, 5, 7, 3 |
+| math.random(B,N | B | N | (3,12)-> 5, 3, 10, 7, 12 |
+
+Uses of random numbers in games are many but here are some useful ones:
+* Randomizing the starting state, positions, resources, map etc.
+* Randomizing the outcome of action, dice roll, the next position to appear in, size of explosion etc.
+* Randomizing between similar things: multiple sounds or effects for the same thing.
+* Making decisions for the AI.
+
+To test the randomness righ now, you can leave out the call to cls() inside the TIC() so that the things drawn the previous frame are not erased. And then on each run of TIC() draw a new rectangle to random position. This also demonstrates how often the TIC() is called.
+```lua
+SCR_W=240
+SCR_H=136
+
+cls(0)
+function TIC()
+	local w=math.random(2,SCR_W/2)
+	local h=math.random(2,SCR_H/2)	
+	local x=math.random(0,SCR_W-w)
+	local y=math.random(0,SCR_H-h)
+	local color=math.random(1,15)
+	rect(x,y,w,h,color)
+end
+```
+
+## Exercises
+* Use a different drawing function to fill the screen randomly
+* Use rect() function to randomize a new rect that fits to the previous one so that the screen is filled with a kind of twisting corridor.
+
 ## Creating custom functions
 One of the main purpose of functions is to enable reusing code and building abstractions. The functions we used in drawing the basic shapes are also reusing code. All of them put pixels on the screen, but do it in a different way. It would be difficult and error prone to put individual pixels on the screen with the [pix()(https://github.com/nesbox/TIC-80/wiki/pix) function every time we wanted to draw a circle.
 Having the circ() function enables us to draw circles in any place, in any color and size. In turn, we can use the drawing functions provided by  TIC-80 to compose our own functions for drawing more complex shapes as easily.
