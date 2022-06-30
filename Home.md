@@ -65,5 +65,6 @@ The lessons are collected in the Wiki. Each lesson consists of an explanation, s
 3. [Level 2](Level_02)
 2. [Level 2 games](Level_02_games)
 5. [Level 3](Level_03)
+6. [Level 3 games](Level_03_games)
 
 
