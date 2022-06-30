@@ -445,5 +445,9 @@ function TIC()
 	
 	draw_stars()
 end
-
 ```
+### Exercises
+* Instead of always checking if the star is outside the right border, look at the velocity of the star and choose the check based on that. Stars going right check against right border, stars going up check against top etc.
+* Make the direction of stars into a variable and check that all four main directions work.
+* Change the direction of new stars by pressing the arrow keys. When a new star is created, it starts to move to that direction. You need to adjust the starting border too.
+* Instead of stars starting from the border, make them start from the center and move to a random direction outwards. Here you can use the point_in_rect() check again to notice when star goes outside the screen.
