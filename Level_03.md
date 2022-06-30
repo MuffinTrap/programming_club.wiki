@@ -309,3 +309,68 @@ end
 * Notice when the cannon ball hits the ground.
 * In addition to drawing the positions, draw the cannon ball trajectory with `line()`, using a for loop to iterate over the elapsed time
 * Make your version of the [Lunar Lander game](Game_lander)
+
+## Game Objects
+As before, if we want more than 2 objects having position and velocity, we need to use arrays. But should there be an array for positions and another for velocities? Should there be an array of arrays with X, Y, VelX, VelY?
+
+There is a way to have one big array, but at the same time to keep positions and velocities separate. The way to do this is to use the Tables in Lua as maps. A map is a data structure where each field (data) is assigned an unique key. Then we use that key to get the data, similarly to indexing an array with a number.
+
+A game object is a Table containing both a Position array and a Velocity array. The syntax for mapping the data to keys is: `{key=data}`. Our keys are **position** and **velocity**. Syntax for accessing data in a Map is: `object.key`
+
+This example shows how the code becomes simpler and more general when using game objects.
+```lua
+
+-- Vector
+X=1
+Y=2
+
+function create_vec2(x,y)
+	return {x,y}
+end
+
+function add_vec2(V1,V2)
+	local V={}
+	for i=X,Y do
+		V[i]=V1[i]+V2[i]
+	end
+	return V
+end
+
+-- Points
+function draw_point(Point)
+	circ(Point[X],Point[Y],2,4)
+end
+
+-- Game Object
+function create_game_object(Pos,Vel)
+	return {position=Pos,velocity=Vel}
+end
+
+function draw_game_object(Object)
+	draw_point(Object.position)
+end
+
+function update_game_object(Object)
+	Object.position=add_vec2(
+		Object.position,Object.velocity)
+end
+
+-- Game code
+Player={}
+
+function init()
+	local Pos=create_vec2(40,50)
+	local Vel=create_vec2(0.4,0)
+	Player=create_game_object(Pos,Vel)
+end
+
+-- Start
+init()
+function TIC()
+	update_game_object(Player)
+
+	cls(0)
+
+	draw_game_object(Player)
+end
+```
