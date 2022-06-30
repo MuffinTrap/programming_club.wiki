@@ -374,3 +374,76 @@ function TIC()
 	draw_game_object(Player)
 end
 ```
+
+## Starfield
+Now that we have game objects, we can put them all in an array. We can also customize them by adding more fields to them. To add a color to a game object you can simply write `Object.color=4`. This creates a new field **color** and assigns to it.
+
+To create a moving starfield, we init an array full of Stars. Each Star is a game object with the extra field color. When a Star moves out of the screen, we create a new one to a randomized location.
+
+Since Stars are game objects and have position and velocity, we can use the update_game_object(Obj function to update their positions.
+
+```lua
+--[[ Code of the previous examples here ]]--
+
+-- Game code
+Stars={}
+MIN_SPEED=0.3
+MAX_SPEED=6.0
+
+--[[ 
+Returns a game object with
+an extra field color
+]]--
+
+function random_star(begin_x,end_x)
+	local x=math.random(begin_x,end_x)
+	local y=math.random(SCR_H)
+	local vx=MIN_SPEED+math.random()*(MAX_SPEED-MIN_SPEED)
+	local Pos=create_vec2(x,y)
+	local Vel=create_vec2(vx,0)
+	local color=math.random(4)
+	local Object=create_game_object(Pos,Vel)
+	
+	Object.color=color
+	return Object
+end
+
+function update_stars()
+	for i=1,#Stars do
+		local Star=Stars[i]
+		update_game_object(Star)
+		
+		if Star.position[X]>SCR_W then
+			Stars[i]=random_star(-1,-1)
+		end
+	end
+end
+
+-- Color is 1-4, and
+-- we want the stars to be bluish
+function draw_stars()
+	for i=1,#Stars do
+		local S=Stars[i]
+		local x=S.position[X]
+		local y=S.position[Y]
+		rect(x-1,y-1,2,2,8+S.color)
+	end
+end
+
+function init()
+	for i=1,40 do
+		Stars[i]=random_star(0,SCR_W)
+	end
+end
+
+-- Start
+init()
+function TIC()
+	update_stars()
+
+	cls(0)
+	
+	draw_stars()
+end
+
+```
