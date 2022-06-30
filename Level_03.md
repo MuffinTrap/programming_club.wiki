@@ -308,3 +308,4 @@ end
 * Add a third point
 * Notice when the cannon ball hits the ground.
 * In addition to drawing the positions, draw the cannon ball trajectory with `line()`, using a for loop to iterate over the elapsed time
+* Make your version of the [Lunar Lander game](Game_lander)
